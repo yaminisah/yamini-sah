@@ -40,6 +40,28 @@ window.SITE = {
       ]
     ]
   },
+  "asks": [
+    {
+      "q": "What did you do at GLG?",
+      "a": "I matched consulting clients with the experts they needed. As a Senior Associate I led 15+ projects and 50+ consultations a month."
+    },
+    {
+      "q": "What's your best result?",
+      "a": "250% of target in October 2025. Earlier that year I ranked #1 in the PSF EMEA team, at 219% for Q1."
+    },
+    {
+      "q": "How fast do you work?",
+      "a": "I set up 100+ expert consultations in 2 to 3 hours each on average, and kept a 97% project yield in Q1 2025."
+    },
+    {
+      "q": "Have you led a team?",
+      "a": "Yes. I led 15+ people at Ramjas Consulting Society, and helped train 5+ new hires at GLG."
+    },
+    {
+      "q": "Have you built something yourself?",
+      "a": "Yes. I ran a healthy bakery from home and handled the pricing, branding and delivery. I also make small games on Plethora."
+    }
+  ],
   "journey": [
     {
       "when": "Oct 2025 to Oct 2026",
@@ -95,9 +117,21 @@ window.SITE = {
     }
   ],
   "results": [
-    { "label": "Q1 2025", "value": 219 },
-    { "label": "Oct 2025", "value": 250 },
-    { "label": "Nov 2025", "value": 200 }
+    {
+      "label": "Q1 2025",
+      "value": 219,
+      "note": "Ranked #1 in the PSF EMEA team that quarter."
+    },
+    {
+      "label": "Oct 2025",
+      "value": 250,
+      "note": "My first month as a Senior Associate."
+    },
+    {
+      "label": "Nov 2025",
+      "value": 200,
+      "note": "Part of a Q4 where I reached the full target within 45 days."
+    }
   ],
   "projects": [
     {
@@ -186,6 +220,12 @@ window.SITE = {
         "Client communication",
         "Matching experts to briefs",
         "Working across EMEA and DACH"
+      ],
+      "where": [
+        "Led 15+ projects a month as a Senior Associate at GLG.",
+        "Ran 50+ consultations a month at GLG, speaking with clients and C-level experts.",
+        "Set up 100+ expert consultations at GLG, in 2 to 3 hours on average.",
+        "Supported 75+ EMEA projects a quarter, then reached my full Q4 2025 target in 45 days with DACH clients."
       ]
     },
     {
@@ -197,6 +237,12 @@ window.SITE = {
         "Due diligence support",
         "Compliance review",
         "Cost and pricing analysis"
+      ],
+      "where": [
+        "Researched 10+ cities across 8 industries at Agprop Consultants.",
+        "Supported GLG clients on due diligence, research and strategy projects across EMEA.",
+        "Reviewed 100+ consultations at GLG, with zero conflicts of interest.",
+        "Worked out the cost of every item at my own bakery to set its prices."
       ]
     },
     {
@@ -208,6 +254,12 @@ window.SITE = {
         "Sponsorships and partnerships",
         "Social media content",
         "Pitch decks and catalogues"
+      ],
+      "where": [
+        "Chose the packaging for Enactus Ramjas soap bars, and did all the branding for my bakery.",
+        "Secured 20+ partnerships worth ₹1.3 lakh for Ramjas Consulting Society.",
+        "Grew Ramjas Consulting Society's social media reach by 150%.",
+        "Made the pitch deck and a catalogue of 50+ products for Innobev Solutions."
       ]
     }
   ],
@@ -343,6 +395,7 @@ window.SITE = {
     "life": "Outside work",
     "contact": "Let's work together",
     "note": "Have a role or a project in mind? I'd love to hear about it.",
-    "game": "This recruiter has a few doubts. Pick a strength to win them over."
+    "game": "This recruiter has a few doubts. Pick a strength to win them over.",
+    "asks": "Quick questions"
   }
 };

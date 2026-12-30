@@ -14,15 +14,16 @@ const creatures = ['muffin', 'owl', 'soap', 'cup', 'bot', 'ghost', 'crab'], P = 
 const GROUPS = [
  { t: 'Intro', at: 'top', f: [['name', 'Name', 'line'], ['role', 'Headline', 'line'], ['pitch', 'Short intro', 'text']] },
  { t: 'About me', at: 'about', f: [['about.text', 'Paragraphs', 'list', 'One paragraph per line']], list: 'about.facts', one: 'fact', pair: ['Label', 'Answer'] },
+ { t: 'Quick questions (Real world)', at: 'about', list: 'asks', one: 'question', f: [['q', 'Question', 'line'], ['a', 'Your answer', 'text']] },
  { t: 'Work and education', at: 'journey', list: 'journey', one: 'entry', f: [['title', 'Title', 'line'], ['place', 'Where', 'line'], ['when', 'When', 'line'], ['text', 'Highlights', 'list', 'One per line'], P && ['kind', 'Building', 'pick', ['work', 'school']]] },
- { t: 'Results chart (Real world)', at: 'journey', list: 'results', one: 'bar', f: [['label', 'When', 'line'], ['value', 'Percent of target', 'num']] },
+ { t: 'Results chart (Real world)', at: 'journey', list: 'results', one: 'bar', f: [['label', 'When', 'line'], ['value', 'Percent of target', 'num'], ['note', 'Shown when selected', 'line']] },
  { t: 'Projects', at: 'projects', list: 'projects', one: 'project', f: [['name', 'Name', 'line'], ['summary', 'One-line summary', 'line'], ['type', 'Type and dates', 'line'], ['detail', 'Description', 'text'], ['did', 'What I did', 'list', 'One per line'], P && ['tools', 'Tags', 'list', 'One per line'], ['demo', 'Main link', 'line'], ['code', 'Second link', 'line'], P && ['creature', 'Picture', 'pick', creatures]] },
- { t: 'Skills', at: 'skills', list: 'skills', one: 'skill group', f: [['title', 'Title', 'line'], P && ['note', 'Note', 'line'], ['moves', 'Skills', 'list', 'One per line'], P && ['kind', 'Picture', 'pick', ['fire', 'water', 'grass']]] },
+ { t: 'Skills', at: 'skills', list: 'skills', one: 'skill group', f: [['title', 'Title', 'line'], P && ['note', 'Note', 'line'], ['moves', 'Skills', 'list', 'One per line'], ['where', 'Where I used each skill, same order', 'list'], P && ['kind', 'Picture', 'pick', ['fire', 'water', 'grass']]] },
  { t: 'Badges', at: 'badges', list: 'achievements', one: 'badge', f: [['title', 'Title', 'line'], ['text', 'Details', 'line'], P && ['shape', 'Shape', 'pick', ['star', 'bolt', 'gem', 'flame', 'drop', 'leaf']]] },
  { t: 'Outside work', at: 'life', list: 'life', one: 'hobby', f: [['title', 'Title', 'line'], ['text', 'Description', 'text'], ['url', 'Link', 'line', 'https://'], ['link', 'Link button text', 'line'], P && ['icon', 'Icon', 'pick', ['camera', 'gamepad', 'dumbbell', 'shuttle', 'goggles', 'watch', 'candy', 'mic']]] },
  P && { t: 'Recruiter game (Pokéworld)', at: 'top', list: 'moves', one: 'strength', f: [['name', 'Strength', 'line'], ['says', 'What it tells the recruiter', 'text'], ['power', 'Doubts removed', 'num']] },
  { t: 'Contact and links', at: 'contact', f: [['email', 'Email', 'line'], ['resume', 'Résumé link', 'line', 'https://']], list: 'links', one: 'link', lf: [['label', 'Name', 'line'], ['url', 'Link', 'line', 'https://']] },
- { t: 'Section headings', at: 'about', f: [['words.about', 'About', 'line'], ['words.card', 'Details card (Pokéworld)', 'line'], ['words.work', 'Work', 'line'], ['words.chart', 'Results chart (Real world)', 'line'], ['words.projects', 'Projects', 'line'], ['words.skills', 'Skills', 'line'], ['words.awards', 'Badges', 'line'], ['words.life', 'Outside work', 'line'], ['words.contact', 'Contact', 'line'], ['words.note', 'Contact message (Real world)', 'text'], ['words.game', 'Opening line of the game (Pokéworld)', 'text']] },
+ { t: 'Section headings', at: 'about', f: [['words.about', 'About', 'line'], ['words.card', 'Details card (Pokéworld)', 'line'], ['words.work', 'Work', 'line'], ['words.chart', 'Results chart (Real world)', 'line'], ['words.asks', 'Quick questions (Real world)', 'line'], ['words.projects', 'Projects', 'line'], ['words.skills', 'Skills', 'line'], ['words.awards', 'Badges', 'line'], ['words.life', 'Outside work', 'line'], ['words.contact', 'Contact', 'line'], ['words.note', 'Contact message (Real world)', 'text'], ['words.game', 'Opening line of the game (Pokéworld)', 'text']] },
  { t: 'Avatar colours', at: 'top', look: true }
 ].filter(Boolean);
 const LOOK = { skin: 'Skin', skinShade: 'Blush', hair: 'Hair', streak: 'Hair streaks', lips: 'Lips', jacket: 'Jacket', shirt: 'Shirt' };
@@ -72,7 +73,7 @@ const field = (path, [k, label, type, x]) => {
   return `<label>${label}<input ${a} type="${type === 'num' ? 'number' : 'text'}" ${type === 'num' ? 'min="0"' : ''} ${typeof x === 'string' ? `placeholder="${x}"` : ''} value="${e(v)}"></label>`;
 };
 const item = (g, x, i, n) => {
-  const p = g.list + '.' + i, name = g.pair ? x[0] : x.title || x.name || x.label;
+  const p = g.list + '.' + i, name = g.pair ? x[0] : x.title || x.name || x.label || x.q;
   const inner = (g.pair ? g.pair.map((l, j) => [j, l, 'line']) : g.lf || g.f.filter(Boolean)).map(f => field(p, f)).join('');
   return `<details class="i" data-i="${p}"><summary>${e(name || 'New ' + g.one)}</summary><div>${inner}<div class="b"><button data-do="up" data-l="${g.list}" data-n="${i}" ${i ? '' : 'disabled'}>Move up</button><button data-do="down" data-l="${g.list}" data-n="${i}" ${i < n - 1 ? '' : 'disabled'}>Move down</button><button data-do="del" data-l="${g.list}" data-n="${i}">Remove</button></div></div></details>`;
 };
