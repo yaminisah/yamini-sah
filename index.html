@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Yamini Sah</title>
+<meta name="claude:search" content="A personal portfolio website for Yamini Sah. The first screen is split yellow and white and offers two choices: Real world, a short clean profile with a portrait photo, simple line icons and a results chart, and Pokéworld, the same content as a small pixel-art game with a recruiter to win over. Covers work history, projects, skills, awards, hobbies and contact links, with an editor for the owner. Also: resume site, CV page, personal website.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yamini Sah, Senior Associate in client solutions, most recently at GLG. Work, projects, awards and life outside work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%23191919' stroke-width='2.5'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23dc2f36' stroke='%23191919' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23fff' stroke='%23191919' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Jersey+15&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--ink:#191919;--soft:#62625f;--line:#e4e4e1;--red:#c9242c;--sun:#ffd93b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1{font-size:clamp(46px,7vw,76px);line-height:1;letter-spacing:-.035em;font-weight:600}
+h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+h3{font-size:18px;line-height:1.4;font-weight:600}
+a{color:inherit;text-underline-offset:5px;text-decoration-color:#b9b9b4}a:hover{color:var(--red);text-decoration-color:currentColor}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+canvas{image-rendering:pixelated;display:block}
+.soft{color:var(--soft)}
+main,footer,header{padding-inline:clamp(20px,5vw,72px)}
+/* first screen: two halves, two choices */
+#gate{position:fixed;inset:0;z-index:9;display:grid;grid-template-columns:1fr 1fr;transition:opacity .45s .45s}
+.pick{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;background:#fff}
+.pick:first-child{background:var(--sun)}
+.pick b{font-size:clamp(28px,3.6vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:18px}
+.pick:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
+.pick:focus-visible{outline-offset:-10px;outline-width:3px}
+.pick img,.pick canvas{height:clamp(96px,20vh,170px);width:auto}.pick img{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);object-fit:cover}
+#pb{position:absolute;left:50%;top:50%;width:min(24vmin,170px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+#pb svg{position:absolute;inset:0;overflow:visible;transition:transform .6s cubic-bezier(.6,0,.2,1)}
+#gate.go{opacity:0;pointer-events:none}.go .t{transform:translateY(-45%)}.go .b{transform:translateY(45%)}
+.shut{overflow:hidden}
+/* pokeworld */
+#world{position:fixed;inset:0 var(--edw,0px) var(--edh,0px) 0;z-index:40;background:#8fdcf5;clip-path:circle(0 at var(--x,30%) var(--y,60%));visibility:hidden;overflow:hidden auto;outline:0;scroll-behavior:smooth;scroll-padding-top:72px;transition:clip-path .7s cubic-bezier(.6,0,.2,1),visibility 0s .7s}
+#world.on{clip-path:circle(150% at var(--x,30%) var(--y,60%));visibility:visible;transition-delay:0s}
+.in-world{overflow:hidden}
+.enter{display:inline-flex;align-items:center;gap:10px;margin-top:26px;min-height:52px;padding:8px 22px 8px 14px;background:var(--ink);color:#fff;border-radius:99px;text-decoration:none;font-weight:600}
+.enter:hover{color:#fff;background:#dc2f36}.enter svg{width:28px}
+/* page */
+#split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#top{background:var(--sun);position:sticky;top:0;height:100vh;height:100dvh;padding:28px clamp(20px,5vw,72px) 0;display:flex;flex-direction:column;justify-content:space-between;gap:28px;overflow:hidden}
+.ball{width:32px;flex:none}
+#top p{max-width:30em;margin-top:16px;font-size:18px}#top .role{font-size:22px;line-height:1.35;font-weight:600;margin-top:20px}
+.duo{display:flex;align-items:flex-end;gap:20px;flex:none}
+.duo img{width:min(300px,38vh);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid var(--ink);margin-bottom:36px}
+header{position:sticky;top:0;z-index:2;background:#fff}
+nav{display:flex;overflow-x:auto;scrollbar-width:none;margin-left:-10px}
+nav a{flex:none;padding:20px 10px;text-decoration:none;font-size:16px}
+[hidden]{display:none!important}.links{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px}.links>*{padding:9px 0;text-decoration-line:underline;text-underline-offset:5px;text-decoration-color:#b9b9b4}
+main h2{font-size:32px;line-height:1.15;letter-spacing:-.025em}
+main section{display:grid;gap:26px;padding-block:44px;border-bottom:1px solid var(--line)}main section:last-child{border:0}
+#bio p+p{margin-top:14px}#bio{max-width:38em}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}dl div{background:#f6f5f1;border-radius:12px;padding:14px 16px}dt{color:var(--soft);font-size:15px}dd{font-weight:500}
+.stack{display:grid;gap:36px}
+.art{display:grid;place-items:center;border-radius:12px;width:56px;aspect-ratio:1;flex:none;background:#f6f5f1}.art svg{width:62%}
+.art [fill^="#"]{fill:#fff}.art [fill="#e0474c"]{fill:var(--sun)}.art [fill="#191919"]{fill:var(--ink)}
+#route{position:relative;gap:32px}#route>div{position:relative;padding-left:42px}
+#route>div::before{content:'';position:absolute;left:4px;top:7px;width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;background:var(--sun)}
+#route>div:not(:last-child)::after{content:'';position:absolute;left:12px;top:31px;bottom:-33px;border-left:2px solid var(--line)}
+#chart{margin:6px 0 0;padding:22px;background:#f6f5f1;border-radius:18px}#chart figcaption{font-weight:600}
+.bars{position:relative;display:grid;gap:12px;margin-top:34px}.bars>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:24px;background:var(--sun);border:2px solid var(--ink);border-left-width:3px;border-radius:0 6px 6px 0}.plot{display:flex;align-items:center;gap:8px}.plot b{font-weight:600;flex:none;font-size:17px}
+.goal{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink)}.goal span{position:absolute;bottom:100%;left:0;transform:translateX(-50%);white-space:nowrap;font-size:14px;color:var(--soft)}
+.with{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chips li{border:1.5px solid var(--ink);border-radius:99px;padding:3px 13px;font-size:15px}
+#case li{display:flex;gap:16px;align-items:flex-start}
+#bag{gap:26px 20px}#bag li{display:flex;gap:16px;align-items:flex-start}
+.dot{margin-top:10px;display:grid;gap:5px}
+.dot li{padding-left:18px;position:relative}.dot li::before{content:'';position:absolute;left:0;top:.68em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.when{font-size:15px;color:var(--soft)}
+details{border-bottom:1px solid var(--line)}details:first-child summary{padding-top:0}details:last-child{border:0}
+summary{list-style:none;cursor:pointer;padding:18px 0;display:grid;grid-template-columns:56px minmax(0,1fr) 20px;gap:16px;align-items:center}summary::-webkit-details-marker{display:none}
+summary:hover h3{color:var(--red)}summary>svg{width:20px;transition:transform .25s}details[open] summary>svg{transform:rotate(180deg)}
+.in{padding:0 36px 24px 72px}.in .when{margin-bottom:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+footer{border-top:1px solid var(--line);padding-block:24px 36px;font-size:14px;color:var(--soft)}
+#contact{position:relative;overflow:hidden;background:var(--sun);border-radius:24px;padding:36px clamp(20px,4vw,40px);margin-block:44px}#contact p{font-size:21px;line-height:1.45;max-width:20em}#contact .links>*{text-decoration-color:var(--ink)}#contact .links>*:hover{color:var(--ink);text-decoration-thickness:2px}
+main section:nth-last-child(2){border:0;padding-bottom:12px}
+@media(max-width:820px){#split{grid-template-columns:minmax(0,1fr)}#top{position:relative;height:auto;min-height:50vh;min-height:50dvh}#gate{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pick img,.pick canvas{height:min(130px,17vh)}.pick b{margin-top:10px}#pb{width:88px}.duo img{width:200px;margin-bottom:28px}}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.in{padding-left:0;padding-right:0}#bag{gap:22px}.art{width:52px}.with{grid-template-columns:52px minmax(0,1fr);gap:14px}summary{grid-template-columns:52px minmax(0,1fr) 20px;gap:14px}}
+@media(prefers-reduced-motion:reduce){html,#world{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style></head><body class="shut">
+<div id="gate" role="group" aria-label="Choose how to see Yamini's site"><button class="pick" id="real"><img src="me.jpg" alt="" width="400" height="400"><b>Real world</b><span>My profile, short and simple</span></button><button class="pick" id="poke"><canvas data-s="avatar" aria-hidden="true"></canvas><b>Pokéworld</b><span>The same story as a small game</span></button><span id="pb" aria-hidden="true">
+<svg class="b" viewBox="0 0 100 100"><path d="M2 50a48 48 0 0 0 96 0H64a14 14 0 0 1-28 0z" fill="#fff" stroke="#191919" stroke-width="3.5" stroke-linejoin="round"/></svg>
+<svg class="t" viewBox="0 0 100 100"><path d="M2 50a48 48 0 0 1 96 0H64a14 14 0 0 0-28 0z" fill="#dc2f36" stroke="#191919" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="12.4" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#fff" stroke="#191919" stroke-width="3"/></svg>
+</span></div>
+<div id="world" role="dialog" aria-label="Pokéworld" tabindex="-1"></div>
+<svg hidden><g id="ball"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#191919" stroke-width="2"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#dc2f36" stroke="#191919" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="#191919" stroke-width="2"/></g></svg>
+<div id="split">
+<section id="top"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#191919" stroke-width="2"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#dc2f36" stroke="#191919" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="#191919" stroke-width="2"/></svg>
+<div><h1 data-t="name"></h1><p class="role" data-t="role"></p><p data-t="pitch"></p><a class="enter" id="enter" href="#pokeworld"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ball"/></svg>Switch to Pokéworld</a></div>
+<div class="duo"><img id="me" alt="" width="400" height="400"></div></section>
+<div id="page"><header><nav aria-label="Sections"><a href="#about">About</a><a href="#journey">Work</a><a href="#projects">Projects</a><a href="#badges">Badges</a><a href="#life">Outside work</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="about"><h2 data-w="about"></h2><div><div id="bio"></div><dl id="facts"></dl></div></section>
+<section id="journey"><h2 data-w="work"></h2><figure id="chart"></figure><div class="stack" id="route"></div></section>
+<section id="projects"><h2 data-w="projects"></h2><div id="list"></div></section>
+<section id="skills"><h2 data-w="skills"></h2><div class="stack" id="team"></div></section>
+<section id="badges"><h2 data-w="awards"></h2><ul class="two" id="case"></ul></section>
+<section id="life"><h2 data-w="life"></h2><ul class="two" id="bag"></ul></section>
+<section id="contact"><h2 data-w="contact"></h2><div><p data-w="note"></p><div class="links" id="links"></div></div></section>
+</main>
+<footer>Fan-made and not affiliated with Nintendo, Game Freak, Creatures or The Pokémon Company.</footer></div></div>
+<script src="content.js"></script><script src="sprites.js"></script><script src="art.js"></script><script src="world.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const url=u=>/^(https?:|mailto:|[\w./-]+$)/i.test(u)?esc(u):'#';
+const map=(a,f)=>a.map(f).join(''),dots=a=>a.length?`<ul class="dot">${map(a,t=>`<li>${esc(t)}</li>`)}</ul>`:'';
+// first screen; every visit and refresh starts here
+const gate=$('gate'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+window.openSite=()=>{window.openSite=()=>{};document.body.classList.remove('shut');gate.remove();$('split').inert=false;};
+$('real').onclick=()=>{gate.classList.add('go');scrollTo(0,0);setTimeout(()=>openSite(),still?0:900);};
+$('poke').onclick=e=>{gate.classList.add('go');at(e);location.hash='pokeworld';};
+$('split').inert=true;if(location.hash&&location.hash!=='#edit')history.replaceState(null,'','#top');
+// fills the page from SITE; the editor calls it again after every change
+let world=null;
+window.render=()=>{const S=SITE,L=S.look,was=[...$('list').children].map(d=>d.open);document.title=S.name;
+document.querySelectorAll('[data-w]').forEach(e=>e.textContent=S.words[e.dataset.w]);
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=S[e.dataset.t]);
+SPRITES.avatar.p={s:L.skin,t:L.skinShade,h:L.hair,m:L.streak,r:L.lips,j:L.jacket,w:L.shirt,p:'#2b2f3d',f:'#ffffff',F:'#cfd3da'};
+$('me').hidden=!S.photo;if(S.photo){$('me').src=S.photo;$('me').alt=S.name;}
+document.querySelectorAll('canvas[data-s]').forEach(c=>sprite(c,c.dataset.s));
+$('bio').innerHTML=map(S.about.text,p=>`<p>${esc(p)}</p>`);
+$('facts').innerHTML=map(S.about.facts,([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`);
+$('route').innerHTML=map(S.journey,j=>`<div><div class="when">${esc(j.when)}</div><h3>${esc(j.title)}</h3><div class="soft">${esc(j.place)}</div>${dots(j.text)}</div>`);
+const top=Math.max(100,...S.results.map(r=>r.value));$('chart').hidden=!S.results.length;
+$('chart').innerHTML=`<figcaption>${esc(S.words.chart)}</figcaption><div class="bars">${map(S.results,r=>`<div><span>${esc(r.label)}</span><div class="plot"><i style="width:calc((100% - 62px)*${r.value/top})"></i><b>${r.value}%</b></div></div>`)}<div class="goal" style="left:calc(98px + (100% - 160px)*${100/top})"><span>Target 100%</span></div></div>`;
+$('list').innerHTML=map(S.projects,(p,i)=>`<details${(was.length?was[i]:!i)?' open':''}><summary>${art(p.creature)}<div><h3>${esc(p.name)}</h3><div class="soft">${esc(p.summary)}</div></div><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7.5l6 6 6-6"/></svg></summary><div class="in"><div class="when">${esc(p.type)}</div><p>${esc(p.detail)}</p>${dots(p.did)}<div class="links" ${p.demo||p.code?'':'hidden'}>${map([['Try it',p.demo],['See more',p.code]].filter(a=>a[1]),a=>`<a href="${url(a[1])}">${a[0]}</a>`)}</div></div></details>`);
+$('team').innerHTML=map(S.skills,s=>`<div class="with">${art(s.kind)}<div><h3>${esc(s.title)}</h3><ul class="chips">${map(s.moves,m=>`<li>${esc(m)}</li>`)}</ul></div></div>`);
+$('case').innerHTML=map(S.achievements,(a,i)=>`<li>${medal(a.shape,i)}<div><h3>${esc(a.title)}</h3><p class="soft">${esc(a.text)}</p></div></li>`);
+$('bag').innerHTML=map(S.life,l=>`<li>${art(l.icon)}<div><h3>${esc(l.title)}</h3><p class="soft">${esc(l.text)}</p>${l.url?`<a href="${url(l.url)}">${esc(l.link)}</a>`:''}</div></li>`);
+$('links').innerHTML=`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a><button id="copy">Copy email</button>`+map([...(S.resume?[{label:'Résumé',url:S.resume}]:[]),...S.links].filter(l=>l.url),l=>`<a href="${url(l.url)}">${esc(l.label)}</a>`);
+$('copy').onclick=async e=>{try{await navigator.clipboard.writeText(S.email);e.target.textContent='Copied';}catch{e.target.textContent='Select it instead';}};
+world?.render();
+};render();
+// Pokéworld opens over the page at #pokeworld, so the Back button closes it
+const w=$('world');
+const at=e=>{if(e.clientX||e.clientY){w.style.setProperty('--x',e.clientX+'px');w.style.setProperty('--y',e.clientY+'px');}};
+window.setWorld=on=>{if(on)location.hash='pokeworld';else if(location.hash==='#pokeworld')history.replaceState(null,'','#top');go();};
+window.worldGo=id=>world?.go(id);
+const go=()=>{const on=location.hash==='#pokeworld';if(on===w.classList.contains('on'))return;
+ if(on){if(!world){world=openWorld(w,()=>setWorld(false));void w.offsetWidth;}setTimeout(()=>window.openSite(),still?0:750);}
+ w.classList.toggle('on',on);document.documentElement.classList.toggle('in-world',on);$('split').inert=on;
+ if(on)w.focus({preventScroll:true});else{openSite();$('enter').focus({preventScroll:true});}window.worldChanged?.(on);};
+$('enter').onclick=at;addEventListener('hashchange',go);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('on'))setWorld(false);});
+go();
+}</script><script src="editor.js"></script></body></html>
