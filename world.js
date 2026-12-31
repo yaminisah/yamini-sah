@@ -113,6 +113,7 @@ nav a,.ball{flex:none}nav a{padding:10px 12px;font-size:18px;min-height:44px;fon
 .bag li:nth-child(-n+2) .pic{background:#bfeaf7;border-right:4px solid var(--ink);display:grid;place-items:center;padding:28px 16px}
 .bag li:nth-child(2) .pic{background:#ffc4d3}
 .bag li:nth-child(-n+2) .tx{padding:26px 24px;align-self:center}.bag li:nth-child(-n+2) h3{font-size:34px}
+@media(min-width:861px){.bag li:nth-child(3n+3):nth-last-child(2),.bag li:nth-child(3n+3):nth-last-child(2)+li{grid-column:span 3}.bag li:nth-child(3n+3):last-child{grid-column:span 6}}
 .bag canvas{width:100%;max-width:150px}.bag p{margin-top:6px}.bag .btn{margin-top:14px}
 /* contact */
 #contact{background:var(--night);color:#fff;position:relative;isolation:isolate;padding-bottom:clamp(230px,30vw,340px);overflow:clip}

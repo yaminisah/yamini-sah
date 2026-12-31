@@ -344,13 +344,6 @@ window.SITE = {
       "text": "Two childhood collections: folded paper and snack wrappers.",
       "url": "",
       "link": "See more"
-    },
-    {
-      "icon": "mic",
-      "title": "On stage",
-      "text": "Debates, anchoring, and leading the school march past.",
-      "url": "",
-      "link": "See more"
     }
   ],
   "moves": [
