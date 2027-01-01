@@ -24,11 +24,12 @@ main,footer,header{padding-inline:clamp(20px,5vw,72px)}
 /* first screen: two halves, two choices */
 #gate{position:fixed;inset:0;z-index:9;display:grid;grid-template-columns:1fr 1fr;transition:opacity .45s .45s}
 .pick{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:17px;background:#fff}
-.pick:first-child{background:var(--sun)}
+.pick:nth-of-type(1){background:var(--sun)}
 .pick b{font-size:clamp(28px,3.6vw,44px);line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:18px}
 .pick:hover b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:7px}
 .pick:focus-visible{outline-offset:-10px;outline-width:3px}
 .pick img,.pick canvas{height:clamp(96px,20vh,170px);width:auto}.pick img{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);object-fit:cover}
+#why{position:absolute;left:0;right:0;top:clamp(28px,11vh,110px);margin:0;padding:0 24px;text-align:center;font-size:clamp(18px,1.9vw,24px);font-weight:500;line-height:1.35;pointer-events:none}
 #pb{position:absolute;left:50%;top:50%;width:min(24vmin,170px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
 #pb svg{position:absolute;inset:0;overflow:visible;transition:transform .6s cubic-bezier(.6,0,.2,1)}
 #gate.go{opacity:0;pointer-events:none}.go .t{transform:translateY(-45%)}.go .b{transform:translateY(45%)}
@@ -81,14 +82,18 @@ summary{list-style:none;cursor:pointer;padding:18px 0;display:grid;grid-template
 summary:hover h3{color:var(--red)}summary>svg{width:20px;transition:transform .25s}details[open] summary>svg{transform:rotate(180deg)}
 .in{padding:0 36px 24px 72px}.in .when{margin-bottom:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.pitch img{width:100%;border-radius:18px;margin-bottom:18px}.pitch h3{font-size:24px}.pitch dl{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}.pitch dl div{background:none;padding:0}.pitch dd{font-weight:400;margin:0}
+.play{position:relative;display:block;width:100%;height:min(560px,76vh);margin-top:14px;padding:0;border-radius:18px;overflow:hidden;background:#0c3a45}.play img,.play iframe{width:100%;height:100%;border:0;object-fit:cover;display:block}.play b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:10px 26px;font-size:18px;font-weight:600}.play:hover b{background:#fff}
+#posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}#posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;margin-bottom:6px}#posts a{display:block;font-size:15px}
 footer{border-top:1px solid var(--line);padding-block:24px 36px;font-size:14px;color:var(--soft)}
 #contact{position:relative;overflow:hidden;background:var(--sun);border-radius:24px;padding:36px clamp(20px,4vw,40px);margin-block:44px}#contact p{font-size:21px;line-height:1.45;max-width:20em}#contact .links>*{text-decoration-color:var(--ink)}#contact .links>*:hover{color:var(--ink);text-decoration-thickness:2px}
 main section:nth-last-child(2){border:0;padding-bottom:12px}
-@media(max-width:820px){#split{grid-template-columns:minmax(0,1fr)}#top{position:relative;height:auto;min-height:50vh;min-height:50dvh}#gate{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pick img,.pick canvas{height:min(130px,17vh)}.pick b{margin-top:10px}#pb{width:88px}.duo img{width:200px;margin-bottom:28px}}
+@media(max-width:820px){#split{grid-template-columns:minmax(0,1fr)}#top{position:relative;height:auto;min-height:50vh;min-height:50dvh}#gate{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.pick img,.pick canvas{height:min(130px,17vh)}.pick b{margin-top:10px}#pb{width:88px}#why{top:22px;font-size:18px}.pick:nth-of-type(1){padding-top:86px;padding-bottom:50px}.pick:nth-of-type(2){padding-top:58px}.duo img{width:200px;margin-bottom:28px}}
+@media(max-width:820px) and (max-height:700px){#pb{width:60px}#why{top:14px;font-size:16px}.pick img,.pick canvas{height:15vh}.pick b{font-size:24px;margin-top:6px}.pick:nth-of-type(1){padding:66px 24px 36px}.pick:nth-of-type(2){padding:40px 24px 16px}}
 @media(max-width:480px){.two{grid-template-columns:minmax(0,1fr);gap:22px}.in{padding-left:0;padding-right:0}#bag{gap:22px}.art{width:52px}.with{grid-template-columns:52px minmax(0,1fr);gap:14px}summary{grid-template-columns:52px minmax(0,1fr) 20px;gap:14px}}
 @media(prefers-reduced-motion:reduce){html,#world{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body class="shut">
-<div id="gate" role="group" aria-label="Choose how to see Yamini's site"><button class="pick" id="real"><img src="me.jpg" alt="" width="400" height="400"><b>Real world</b><span>My profile, short and simple</span></button><button class="pick" id="poke"><canvas data-s="avatar" aria-hidden="true"></canvas><b>Pokéworld</b><span>The same story as a small game</span></button><span id="pb" aria-hidden="true">
+<div id="gate" role="group" aria-label="Choose how to see Yamini's site"><p id="why" data-w="intro"></p><button class="pick" id="real"><img src="me.jpg" alt="" width="400" height="400"><b>Real world</b><span>My profile, short and simple</span></button><button class="pick" id="poke"><canvas data-s="avatar" aria-hidden="true"></canvas><b>Pokéworld</b><span>The same story as a small game</span></button><span id="pb" aria-hidden="true">
 <svg class="b" viewBox="0 0 100 100"><path d="M2 50a48 48 0 0 0 96 0H64a14 14 0 0 1-28 0z" fill="#fff" stroke="#191919" stroke-width="3.5" stroke-linejoin="round"/></svg>
 <svg class="t" viewBox="0 0 100 100"><path d="M2 50a48 48 0 0 1 96 0H64a14 14 0 0 0-28 0z" fill="#dc2f36" stroke="#191919" stroke-width="3.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="12.4" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#fff" stroke="#191919" stroke-width="3"/></svg>
 </span></div>
@@ -98,11 +103,13 @@ main section:nth-last-child(2){border:0;padding-bottom:12px}
 <section id="top"><svg class="ball" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#fff" stroke="#191919" stroke-width="2"/><path d="M2 16a14 14 0 0 1 28 0z" fill="#dc2f36" stroke="#191919" stroke-width="2"/><circle cx="16" cy="16" r="4.5" fill="#fff" stroke="#191919" stroke-width="2"/></svg>
 <div><h1 data-t="name"></h1><p class="role" data-t="role"></p><p data-t="pitch"></p><a class="enter" id="enter" href="#pokeworld"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ball"/></svg>Switch to Pokéworld</a></div>
 <div class="duo"><img id="me" alt="" width="400" height="400"></div></section>
-<div id="page"><header><nav aria-label="Sections"><a href="#about">About</a><a href="#journey">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#badges">Badges</a><a href="#life">Outside work</a><a href="#contact">Contact</a></nav></header>
+<div id="page"><header><nav aria-label="Sections"><a href="#about">About</a><a href="#ideas">Ideas</a><a href="#journey">Work</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#badges">Badges</a><a href="#life">Outside work</a><a href="#contact">Contact</a></nav></header>
 <main>
 <section id="about"><h2 data-w="about"></h2><div><div id="bio"></div><dl id="facts"></dl><div id="asks"></div></div></section>
+<section id="ideas"><h2 data-w="ideas"></h2><div class="stack" id="pitches"></div></section>
 <section id="journey"><h2 data-w="work"></h2><figure id="chart"></figure><div class="stack" id="route"></div></section>
 <section id="projects"><h2 data-w="projects"></h2><div id="list"></div></section>
+<section id="made"><h2 data-w="made"></h2><div id="game"></div><ul id="posts"></ul></section>
 <section id="skills"><h2 data-w="skills"></h2><div class="stack" id="team"></div></section>
 <section id="badges"><h2 data-w="awards"></h2><ul class="two" id="case"></ul></section>
 <section id="life"><h2 data-w="life"></h2><ul class="two" id="bag"></ul></section>
@@ -145,6 +152,14 @@ $('bio').innerHTML=map(S.about.text,p=>`<p>${esc(p)}</p>`);
 $('facts').innerHTML=map(S.about.facts,([a,b])=>`<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`);
 start('ask',S.asks.length);$('asks').hidden=!S.asks.length;
 $('asks').innerHTML=`<h3>${esc(S.words.asks)}</h3><ul class="chips">${map(S.asks.map((x,i)=>[x.q,i]),([q,i])=>`<li><button ${btn('ask',i)}>${esc(q)}</button></li>`)}</ul>${say('ask',S.asks.map(x=>x.a))}`;
+// these stay hidden until they have real content
+const ideas=S.ideas.filter(x=>x.brand),posts=S.posts.filter(x=>x.image),G=S.game;
+$('ideas').hidden=!ideas.length;document.querySelector('nav a[href="#ideas"]').hidden=!ideas.length;
+$('pitches').innerHTML=map(ideas,x=>`<article class="pitch">${x.image?`<img src="${url(x.image)}" alt="Mock-up for ${esc(x.brand)}" loading="lazy">`:''}<h3>${esc(x.brand)}</h3><dl>${map([['The problem',x.problem],["Who it's for",x.audience],['My idea',x.idea]].filter(r=>r[1]),([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`)}</dl></article>`);
+$('made').hidden=!G.src&&!posts.length;
+if($('game').dataset.now!==JSON.stringify(G)){$('game').dataset.now=JSON.stringify(G);$('game').innerHTML=G.src?`<h3>${esc(G.title)}</h3><p class="soft">${esc(G.text)}</p><button class="play" id="play">${G.image?`<img src="${url(G.image)}" alt="" loading="lazy">`:''}<b>Play</b></button>`:'';
+if(G.src)$('play').onclick=()=>{const f=document.createElement('iframe'),p=document.createElement('div');f.src=G.src;f.title=G.title;p.className='play';p.append(f);$('play').replaceWith(p);f.focus();};}
+$('posts').hidden=!posts.length;$('posts').innerHTML=map(posts,x=>`<li><a href="${url(x.url)}"><img src="${url(x.image)}" alt="" loading="lazy">${esc(x.title)}</a></li>`);
 $('route').innerHTML=map(S.journey,j=>`<div><div class="when">${esc(j.when)}</div><h3>${esc(j.title)}</h3><div class="soft">${esc(j.place)}</div>${dots(j.text)}</div>`);
 path.disconnect();[...$('route').children].forEach(x=>path.observe(x));
 const top=Math.max(100,...S.results.map(r=>r.value));$('chart').hidden=!S.results.length;

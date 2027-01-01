@@ -62,6 +62,15 @@ window.SITE = {
       "a": "Yes. I ran a healthy bakery from home and handled the pricing, branding and delivery. I also make small games on Plethora."
     }
   ],
+  "ideas": [
+    {
+      "brand": "",
+      "problem": "",
+      "audience": "",
+      "idea": "",
+      "image": ""
+    }
+  ],
   "journey": [
     {
       "when": "Oct 2025 to Oct 2026",
@@ -111,9 +120,7 @@ window.SITE = {
       "kind": "school",
       "title": "Class XII, CBSE: 98.4%",
       "place": "The Aryan International School, Varanasi",
-      "text": [
-        "97% in Class X, 2019"
-      ]
+      "text": []
     }
   ],
   "results": [
@@ -210,6 +217,19 @@ window.SITE = {
       "code": ""
     }
   ],
+  "game": {
+    "title": "",
+    "text": "",
+    "src": "",
+    "image": ""
+  },
+  "posts": [
+    {
+      "title": "",
+      "image": "",
+      "url": ""
+    }
+  ],
   "skills": [
     {
       "kind": "fire",
@@ -288,18 +308,13 @@ window.SITE = {
       "shape": "drop",
       "title": "Townhall recognition",
       "text": "184% of target for the year to date, Q4"
-    },
-    {
-      "shape": "leaf",
-      "title": "Third of 300+",
-      "text": "In both Class X and Class XII"
     }
   ],
   "life": [
     {
       "icon": "camera",
       "title": "Slice of Yam",
-      "text": "My slice-of-life Instagram page, for the small everyday moments worth keeping.",
+      "text": "An Instagram page where fictional characters turn up in everyday life.",
       "link": "@slice_of_yam on Instagram",
       "url": "https://www.instagram.com/slice_of_yam"
     },
@@ -328,13 +343,6 @@ window.SITE = {
       "icon": "goggles",
       "title": "Swimming",
       "text": "Learnt it at school and kept it up.",
-      "url": "",
-      "link": "See more"
-    },
-    {
-      "icon": "watch",
-      "title": "Running",
-      "text": "The one that only needs shoes.",
       "url": "",
       "link": "See more"
     },
@@ -389,6 +397,9 @@ window.SITE = {
     "contact": "Let's work together",
     "note": "Have a role or a project in mind? I'd love to hear about it.",
     "game": "This recruiter has a few doubts. Pick a strength to win them over.",
-    "asks": "Quick questions"
+    "asks": "Quick questions",
+    "intro": "CVs are rarely fun to read, so there are two ways to read mine.",
+    "ideas": "Brand ideas",
+    "made": "Made for fun"
   }
 };
